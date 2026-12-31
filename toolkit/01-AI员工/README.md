@@ -7,7 +7,7 @@
 
 公司以 AI 为主力干活，这一类解决三件事：
 
-1. **按任务选技能**　整理错误教训用 `bug-lessons`，提炼项目经验用 `gongfa-distill`。其他需要可查[第三方来源](skills/清单.md#upstream)。
+1. **按任务选技能**　整理错误教训用 `bug-lessons`，提炼项目经验用 `experience-distill`。其他需要可查[第三方来源](skills/清单.md#upstream)。
 2. **让 AI 知道规矩**——`templates\` 三份可直接复制的文件：项目级特例 `AGENTS.md`（只写本项目特例）、40 行薄入口 `AI入口.md`、常用提示词 `提示词库.md`。
 3. **让 AI 的产出能验**——`模型与强度怎么选.md` 决定花多少成本，`怎么验AI干得对不对.md` 决定信不信它说的「做完了」。
 
@@ -100,7 +100,7 @@
 ### skills\自有\ —— 随包提供的原创技能
 
 - [bug-lessons](skills/自有/bug-lessons/SKILL.md) 帮助团队和个人按根因整理错误教训。使用时先确认自己的数据目录，教训记录不随包提供。
-- [gongfa-distill](skills/自有/gongfa-distill/SKILL.md) 帮助从项目中提炼工法，默认先给草案和融合建议。
+- [experience-distill](skills/自有/experience-distill/SKILL.md) 帮助从项目中提炼经验，默认先给草案和融合建议。
 - 两项技能都采用 [MIT 许可](skills/自有/来源与许可.md)。可以直接阅读，也可以按需安装。单独复制时请保留各自的 `LICENSE`。
 
 ### templates\AGENTS.md —— 项目级特例（不抄正文）
