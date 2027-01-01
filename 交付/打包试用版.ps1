@@ -22,13 +22,13 @@ if (Get-ChildItem -LiteralPath $target.FullName -Force | Select-Object -First 1)
 }
 
 # 只打包明确列出的文件。先读齐，再从相同字节生成 ZIP 与站点。
-$skill = Join-Path $repo.FullName 'toolkit\01-AI员工\skills\自有\gongfa'
+$skill = Join-Path $repo.FullName 'toolkit\01-AI员工\skills\自有\experience'
 $files = [ordered]@{
     'index.html'      = Join-Path $PSScriptRoot '七步实践单.html'
     'README.md'       = Join-Path $PSScriptRoot '试用说明.md'
     'LICENSE'         = Join-Path $repo.FullName 'LICENSE'
-    'gongfa/SKILL.md' = Join-Path $skill 'SKILL.md'
-    'gongfa/LICENSE'  = Join-Path $skill 'LICENSE'
+    'experience/SKILL.md' = Join-Path $skill 'SKILL.md'
+    'experience/LICENSE'  = Join-Path $skill 'LICENSE'
 }
 $contents = [ordered]@{}
 foreach ($name in $files.Keys) {
@@ -46,7 +46,7 @@ function Write-NewBytes([string]$Path, [byte[]]$Bytes) {
     try { $file.Write($Bytes, 0, $Bytes.Length) } finally { $file.Dispose() }
 }
 
-$zipPath = Join-Path $target.FullName 'Gongfa-preview.zip'
+$zipPath = Join-Path $target.FullName 'Experience-preview.zip'
 $stream = [IO.File]::Open($zipPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
 try {
     $zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create, $true, [Text.Encoding]::UTF8)
@@ -65,5 +65,5 @@ foreach ($name in 'index.html','LICENSE') {
     Write-NewBytes (Join-Path $site.FullName $name) $contents[$name]
 }
 $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-Write-NewBytes "$zipPath.sha256" ([Text.Encoding]::ASCII.GetBytes("$hash  Gongfa-preview.zip" + [char]10))
+Write-NewBytes "$zipPath.sha256" ([Text.Encoding]::ASCII.GetBytes("$hash  Experience-preview.zip" + [char]10))
 Write-Output "SHA256  $hash  $zipPath"

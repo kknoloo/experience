@@ -9,7 +9,7 @@
 
 个人和团队都可以按需要选用下面三类资源。
 
-1. **按任务选技能**　改进眼前成果用 `gongfa`，整理错误教训用 `bug-lessons`，提炼个人或项目经验用 `gongfa-distill`。其他需要可查[第三方来源](skills/清单.md#upstream)。
+1. **按任务选技能**　改进眼前成果用 `experience`，整理错误教训用 `bug-lessons`，提炼个人或项目经验用 `experience-distill`。其他需要可查[第三方来源](skills/清单.md#upstream)。
 2. **让 AI 知道规矩**。`templates\` 提供常用提示词、可选的项目入口 `AI入口.md`，以及有公司标准时记录项目特例的 `AGENTS.md`。
 3. **让 AI 的产出能验**——`模型与强度怎么选.md` 决定花多少成本，`怎么验AI干得对不对.md` 决定信不信它说的「做完了」。
 
@@ -99,8 +99,8 @@
 ### skills\自有\ —— 随包提供的原创技能
 
 - [bug-lessons](skills/自有/bug-lessons/SKILL.md) 帮助团队和个人按根因整理错误教训。使用时先确认自己的数据目录，教训记录不随包提供。
-- [gongfa](skills/自有/gongfa/SKILL.md) 用已有经验检查初稿或方案，判断什么值得改，也可独立阅读。
-- [gongfa-distill](skills/自有/gongfa-distill/SKILL.md) 可以从一段口述或项目记录[提炼专业判断](../../工法提炼方法.md#judgment)，默认先给草案和验证办法，已有工法时补融合建议。
+- [experience](skills/自有/experience/SKILL.md) 用已有经验检查初稿或方案，判断什么值得改，也可独立阅读。
+- [experience-distill](skills/自有/experience-distill/SKILL.md) 可以从一段口述或项目记录[提炼专业判断](../../经验提炼方法.md#judgment)，默认先给草案和验证办法，已有工法时补融合建议。
 - 三项技能都采用 [MIT 许可](skills/自有/来源与许可.md)。可以直接阅读，也可以按需安装。单独复制时请保留各自的 `LICENSE`。
 
 ### templates\AGENTS.md —— 项目级特例（不抄正文）

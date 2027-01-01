@@ -1,4 +1,4 @@
-# 工法首版计划与验证记录
+# 经验首版计划与验证记录
 
 [目标及通过条件](GOAL.md) · [七步实践单](七步实践单.html) · [产品决策](../项目长期要求.md#first) · [工程执行规则](../AI入口.md)
 
@@ -6,36 +6,36 @@
 
 ## 先在 Agent 里试用，再迭代
 
-当前只推进 [gongfa 技能](../toolkit/01-AI员工/skills/自有/gongfa/SKILL.md)。优先验证在原对话中直接做出可检查的成果，独立网页暂停。下文原有网页测试供历史追溯。
+当前只推进 [experience 技能](../toolkit/01-AI员工/skills/自有/experience/SKILL.md)。优先验证在原对话中直接做出可检查的成果，独立网页暂停。下文原有网页测试供历史追溯。
 
 | 时机 | 做什么 | 放行依据 |
 |---|---|---|
-| 当前候选版 | 单独打包技能，交给有权限读取材料的 Agent | 解压只有 `gongfa/SKILL.md`、`gongfa/LICENSE`。仅加载这个技能就能接任务，执行并核验成果 |
+| 当前候选版 | 单独打包技能，交给有权限读取材料的 Agent | 解压只有 `experience/SKILL.md`、`experience/LICENSE`。仅加载这个技能就能接任务，执行并核验成果 |
 | 首次对外试用 | 负责人确认渠道和发布授权后，选一类可重复任务小范围试用 | 分开验证显式读取和工具自动发现。只收集自愿提供的脱敏反馈，记录哪条经验改变了结果、哪里帮错了 |
 | 收到反馈 | 优先修阻断使用、丢记录和误导性建议。保留匿名反例，先复现再复测，每批独立出包 | 明确版本、改动和退回办法。若误带私有内容、存档损坏或关键路径不可用，暂停分发，恢复上一个已验证版本。首次无旧版则撤下入口，保留本地进度 |
 | 有复用证据后 | 再决定补充哪条经验、接入哪个工具、是否建设独立平台 | 对照下方真实试点，按成品质量、返工和使用成本取舍 |
 
 ### 复建 Agent 技能包
 
-从仓库根目录取 `toolkit/01-AI员工/skills/自有/gongfa/` 下的 `SKILL.md` 与 `LICENSE`，以 `gongfa/` 为顶层目录生成 `gongfa-skill.zip`。保留 UTF-8，解压后核对文件名、内容和许可。试用见 [README](../README.md)。不要分发整个工作区。
+从仓库根目录取 `toolkit/01-AI员工/skills/自有/experience/` 下的 `SKILL.md` 与 `LICENSE`，以 `experience/` 为顶层目录生成 `experience-skill.zip`。保留 UTF-8，解压后核对文件名、内容和许可。试用见 [README](../README.md)。不要分发整个工作区。
 
 ### 旧版综合包记录（暂停）
 
 在 Windows PowerShell 中，从仓库根运行下方命令。输出到仓库外新建的空目录。只打包普通文件，不读取 Git 历史、用户存档或父目录里的材料。
 
 ```powershell
-$target = New-Item -ItemType Directory -Path (Join-Path (Resolve-Path '..').Path ('Gongfa-preview-' + [guid]::NewGuid().ToString('N')))
+$target = New-Item -ItemType Directory -Path (Join-Path (Resolve-Path '..').Path ('Experience-preview-' + [guid]::NewGuid().ToString('N')))
 .\交付\打包试用版.ps1 -OutputDirectory $target.FullName
-Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $target.FullName 'Gongfa-preview.zip')
+Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $target.FullName 'Experience-preview.zip')
 ```
 
-核对同目录的校验文件。解压后的 `index.html`、`README.md`、`LICENSE`、`gongfa/SKILL.md`、`gongfa/LICENSE` 应分别对应实践单、[试用说明](试用说明.md)、项目许可、[独立技能](../toolkit/01-AI员工/skills/自有/gongfa/SKILL.md)和技能许可。若选静态托管，仅使用 `site` 内的页面和许可。生成文件不会对外发布。
+核对同目录的校验文件。解压后的 `index.html`、`README.md`、`LICENSE`、`experience/SKILL.md`、`experience/LICENSE` 应分别对应实践单、[试用说明](试用说明.md)、项目许可、[独立技能](../toolkit/01-AI员工/skills/自有/experience/SKILL.md)和技能许可。若选静态托管，仅使用 `site` 内的页面和许可。生成文件不会对外发布。
 
 ## 既有基础与真实试点
 
 | 顺序 | 主责与输入 | 产出和检查 | 进展 |
 |---|---|---|---|
-| 1 统一方向 | 维护者核对既有草稿和产品决定 | [十板块](../项目长期要求.md)、[总纲](../工法总纲.md)、[提炼方法](../工法提炼方法.md)分清长期方向、工程约束和证据等级 | 已整理 |
+| 1 统一方向 | 维护者核对既有草稿和产品决定 | [十板块](../项目长期要求.md)、[总纲](../经验总纲.md)、[提炼方法](../经验提炼方法.md)分清长期方向、工程约束和证据等级 | 已整理 |
 | 2 打通入口 | 文档维护者沿三条查找路径试读 | [手册](../手册.md)、[AI 入口](../AI入口.md)、[工包](../toolkit/README.md)指向同一份判断。保留旧项目路径 | 本地核对通过 |
 | 3 走一次交付 | 实现者用匿名咨询跟进案例 | 本地单能中途进入、记录失败、保存恢复、导出交接、在新任务重用一条判断 | 合成演练通过 |
 | 4 检查与修正 | 实现者按下方路径复跑 | 核对链接、原仓库检查、浏览器行为、数据边界和未覆盖项。失败回到对应步骤 | 本地自测通过 |
@@ -46,9 +46,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $target.FullName 'Gongfa-
 
 先选一项使用者在意、同行也能判断的质量指标。以换班为例，可以核对中断后出现无人负责的咨询数，同时检查有没有新增重复跟进。保留本人以往独立完成的同类成果作为参照。
 
-让同一人用同一 AI 处理两组难度相近、内容不同的任务。一组照常做，另一组加入工法。多人参加时交换先后顺序，换新题复试。标出哪条经验改变了哪个决定、成品有什么变化，再由业务人员核对实际结果。初学者和熟手分开看，连同无改善、变差和无法比较的情况一起记录。[具体对照与判断边界](../项目长期要求.md#learning)。
+让同一人用同一 AI 处理两组难度相近、内容不同的任务。一组照常做，另一组加入经验。多人参加时交换先后顺序，换新题复试。标出哪条经验改变了哪个决定、成品有什么变化，再由业务人员核对实际结果。初学者和熟手分开看，连同无改善、变差和无法比较的情况一起记录。[具体对照与判断边界](../项目长期要求.md#learning)。
 
-若已有专家库或 Skill 能处理任务，另比较“直接用现成方法”和“保留同一方法，再按工法补缺”。检查漏掉什么、误报什么、是否增加不必要的步骤。效果相当就选更省事的办法。
+若已有专家库或 Skill 能处理任务，另比较“直接用现成方法”和“保留同一方法，再按「经验」补缺”。检查漏掉什么、误报什么、是否增加不必要的步骤。效果相当就选更省事的办法。
 
 <a id="fit-check"></a>
 
@@ -112,7 +112,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $target.FullName 'Gongfa-
 
 **范围限制**　换班演练只在页内模拟合成记录的状态和重开动作。没有接入真实咨询系统、账号、数据库、模型或发布环境。浏览器窄屏检查、模拟失败和候选经验不能代替真机、生产恢复、独立评审、真实用户试用或跨项目效果验证。本轮未运行远端 CI，未测其他浏览器，未做对外发布。
 
-**后续优先级**　继续验证 Agent 的技能加载、实际交付和效果。拿一类可重复任务，对比同一 Agent 有无工法时的结果，留下失败案例。独立网页不在本轮计划内。
+**后续优先级**　继续验证 Agent 的技能加载、实际交付和效果。拿一类可重复任务，对比同一 Agent 是否使用「经验」时的结果，留下失败案例。独立网页不在本轮计划内。
 
 ## 下一位接手者
 

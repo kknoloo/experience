@@ -29,7 +29,7 @@ Get-ChildItem -Force | Select-Object Name
 ```
 应能看到 `skills`、`templates`、`check-agents-layering` 和本目录的说明文件。
 
-2. 核对随包技能。应列出 `bug-lessons`、`gongfa`、`gongfa-distill`，每项都有说明和许可文件。
+2. 核对随包技能。应列出 `bug-lessons`、`experience`、`experience-distill`，每项都有说明和许可文件。
 ```powershell
 Get-ChildItem -LiteralPath '.\skills\自有' -Directory | ForEach-Object {
     [pscustomobject]@{
