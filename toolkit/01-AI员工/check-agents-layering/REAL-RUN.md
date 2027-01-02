@@ -12,19 +12,19 @@
 ## 当前环境
 
 - Windows PowerShell：`5.1.26100.10068`（Desktop）
-- 宽侧：`D:\Develope\company-dev-standard\主文档.md`（135,858 字节，1557 行）
-- 窄侧：`D:\Develope\春考生\AGENTS.md`（8,983 字节，46 行）
-- 个人层：`C:\Users\BY\.dsh\AGENTS.md`（符号链接，实体为 `C:\Users\BY\.codex\AGENTS.md`，9,671 字节；读取 73 行）
+- 宽侧：`<标准仓库>\主文档.md`（135,858 字节，1557 行）
+- 窄侧：`<项目目录>\AGENTS.md`（8,983 字节，46 行）
+- 个人层：`<本机配置>\AGENTS.md`（符号链接，实体为 `<本机配置实体>\AGENTS.md`，9,671 字节；读取 73 行）
 - 失败阈值：`-FailOn error`
 
 ## 实际命令
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File `
-  "D:\Develope\company-dev-standard\toolkit\01-AI员工\check-agents-layering\check-agents-layering.ps1" `
-  -Broad "D:\Develope\company-dev-standard\主文档.md" `
-  -Narrow "D:\Develope\春考生\AGENTS.md" `
-  -Personal "C:\Users\BY\.dsh\AGENTS.md" `
+  "<标准仓库>\toolkit\01-AI员工\check-agents-layering\check-agents-layering.ps1" `
+  -Broad "<标准仓库>\主文档.md" `
+  -Narrow "<项目目录>\AGENTS.md" `
+  -Personal "<本机配置>\AGENTS.md" `
   -FailOn error
 ```
 
@@ -35,46 +35,46 @@ powershell -NoProfile -ExecutionPolicy Bypass -File `
 ============================================================
 规则分层检查器（唯一真源 + 引用规则）
 ============================================================
-宽侧（公司真源）: D:\Develope\company-dev-standard\主文档.md
+宽侧（公司真源）: <标准仓库>\主文档.md
   文件数: 1；纳入比对的段落数: 820
-窄侧（项目规则）: D:\Develope\春考生\AGENTS.md
+窄侧（项目规则）: <项目目录>\AGENTS.md
   文件数: 1
-个人配置（本机）: C:\Users\BY\.dsh\AGENTS.md
+个人配置（本机）: <本机配置>\AGENTS.md
   文件数: 1
-推断的项目名: 春考生
+推断的项目名: 示例项目
 失败阈值: -FailOn error
 
 ---- B 特例缺理由（2 条）----
 [WARN][B-REASON] 祈使式强制规则缺少理由
-  位置: D:\Develope\春考生\AGENTS.md:7
-  首行: - Android、鸿蒙和 Apple 主应用工程中的标识为 `cn.chunkaosheng.app`。验收时核对实际安装包、构建类型和连接的数据环境。签名文件和真实学员资料不得提交到仓库。
+  位置: <项目目录>\AGENTS.md:7
+  首行: - Android、鸿蒙和 Apple 主应用工程中的标识为 `com.example.app`。验收时核对实际安装包、构建类型和连接的数据环境。签名文件和真实学员资料不得提交到仓库。
   建议: 改成「公司标准要求 X；本项目因为 Y，改成 Z」；写不出 Y 就不写这条。
 
 [WARN][B-REASON] 祈使式强制规则缺少理由
-  位置: D:\Develope\春考生\AGENTS.md:34
+  位置: <项目目录>\AGENTS.md:34
   首行: - **每个模块按闭环推进：需求与业务流程 → UX/UI 设计 → 前端与后端并行实现 → 联调 → 体验与功能验收。** 不必等全部设计稿完成才开始任何开发；也不得先把所有功能做完、最后再整体补 UI。共享设计规范和组件可先行建立，模块设计逐批交付、逐批实现。
   建议: 改成「公司标准要求 X；本项目因为 Y，改成 Z」；写不出 Y 就不写这条。
 
 ---- 放行/降噪提示（4 条，不计错误/警告）----
 [INFO][B-NONIMPERATIVE] 规则措辞已降噪为 info
-  位置: D:\Develope\春考生\AGENTS.md:15
-  首行: - 方向选择、关键决策、必要授权、付款，以及登录、验证码和隐私资料等必须由本人处理的事项，才请 BY 介入。需要决策时说明选项和主要取舍；需要操作时给出入口、步骤和完成标志。敏感信息由 BY 在对应界面直接填写，完成后由负责 Agent 继续推进并核验。
+  位置: <项目目录>\AGENTS.md:15
+  首行: - 方向选择、关键决策、必要授权、付款，以及登录、验证码和隐私资料等必须由本人处理的事项，才请 demo_user 介入。需要决策时说明选项和主要取舍；需要操作时给出入口、步骤和完成标志。敏感信息由 demo_user 在对应界面直接填写，完成后由负责 Agent 继续推进并核验。
   说明: 非祈使式（规则词修饰“的”后名词），降为 info；不计警告，不要求理由词。
 
 [INFO][B-NONIMPERATIVE] 规则措辞已降噪为 info
-  位置: D:\Develope\春考生\AGENTS.md:44
+  位置: <项目目录>\AGENTS.md:44
   首行: - 每批交接只写一条短摘要，证据留原处，只贴链接。批内小改不写独立记录；涉及另一个负责人必须立即动作的接口变更或阻塞才提前交接。未验证不写完成；不记录秘密或真实学员资料。
   说明: 非祈使式（规则词修饰“的”后名词），降为 info；不计警告，不要求理由词。
 
 [INFO][B-CONDITIONAL] 规则措辞已降噪为 info
-  位置: D:\Develope\春考生\AGENTS.md:46
+  位置: <项目目录>\AGENTS.md:46
   首行: - 本项目在 Windows 上构建、验证或启动测试工具前，在执行命令的同一 PowerShell 进程中将 TEMP 和 TMP 指向项目的 output\local-temp（先创建目录）。项目专用模拟器在该目录显式指定独立数据路径，交验件和证据按业务归档到 output。启动 Android 构建前，也在同...
   说明: 条件句（含如果/若/当…时），降为 info；不计警告，不要求理由词。
 
 [INFO][D-EXAMPLE] 项目名处于例子/案例上下文，按允许处理
-  位置: D:\Develope\company-dev-standard\主文档.md:153
-  首行: > 本标准的真实来源是一个教育类产品的多端项目（例：春考生，真实案例，详见 `附录/真实案例.md`）：五类工程目录、412 个接口、465 条路由、一次性合入 4,105 个文件。它是例子，不是前提——换成任何产品，这十批东西一样都少不了。
-  说明: 同行或最近上文含例：/案例/快照/详见 附录：项目名「春考生」；不计错误。仍会检查本机私有路径。
+  位置: <标准仓库>\主文档.md:153
+  首行: > 本标准的真实来源是一个教育类产品的多端项目（例：示例项目，真实案例，详见 `附录/真实案例.md`）：五类工程目录、412 个接口、465 条路由、一次性合入 4,105 个文件。它是例子，不是前提——换成任何产品，这十批东西一样都少不了。
+  说明: 同行或最近上文含例：/案例/快照/详见 附录：项目名「示例项目」；不计错误。仍会检查本机私有路径。
 
 ------------------------ 统计 ------------------------
 A 重复正文        : 0 个错误
@@ -122,7 +122,7 @@ E 逃生标记        : 0 条提示，0 个滥用警告
 | 个人层实体 | `6D07C571B4587886C306C7F0A5FC6F1A4ADDA2C468AF61E4BC555F4BCF3975D9` | `6D07C571B4587886C306C7F0A5FC6F1A4ADDA2C468AF61E4BC555F4BCF3975D9` | 是 |
 
 - 三份文件运行前后哈希全部一致；本次运行只执行 `Get-Content`，没有写回被检查文件。
-- 个人层是符号链接：`Get-Item` 对链接本身显示 0 字节，实际读取的是 `C:\Users\BY\.codex\AGENTS.md`。
+- 个人层为符号链接，实际读取的是其指向的规则文件；`Get-Item` 对链接本身显示 0 字节。
 
 ## 结论
 

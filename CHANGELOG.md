@@ -11,6 +11,8 @@
 
 ## v0.8.0 — 2026-12-15（本地草稿，未发布）
 
+- **2027-01-02**　公开交付清理：`toolkit/_清点清单.md` 改为公开目录与收录许可说明，去除个人路径和内部清点；`check-agents-layering` 的 README、REAL-RUN 示例路径改为便携占位；`bug-lessons/scripts/rebuild_graph.py` 默认教训库目录改为 `$CODEX_HOME/lessons`，保留 `CODEX_LESSONS_DIR` 与 `--lessons-dir` 覆盖及输出格式；无引用的本机备份 `.rebuild_graph.py.orig` 移出候选索引，本地留存另行保管。通用示例、测试夹具与各许可文件不变。
+
 - **2027-01-02**　补充[产品定位与架构](交付/产品定位与架构.md)公开稿，说明定位（新手少漏一步、熟手找到原先没想到的办法）、主说明与上手用法、团队协作、投入强度和独立核验的取舍。同步[第一次用经验](交付/第一次用经验.md)的试用限度，以及[总纲](经验总纲.md)、[提炼方法](经验提炼方法.md)的公开判断。目前只验证到示意与局部试用，真实用户收益、宿主自动加载和整个产品可用性仍待验。修正[项目说明](README.md)示例里要求解压仓库未提供的 `experience-skill.zip` 的问题：改为直接读仓库内相对路径的 SKILL.md 与随附许可，并说明只下载仓库 ZIP 时取出这两件放进 `experience/` 的做法；独立包仅在另行拿到时才解压。
 
 - **2026-12-31**　项目定名为[经验（Experience）](https://github.com/kknoloo/experience)。提炼技能更名为 experience-distill，七步实践单仍可读取旧版进度。

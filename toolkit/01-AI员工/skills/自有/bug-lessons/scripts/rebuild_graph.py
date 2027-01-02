@@ -27,7 +27,7 @@ except Exception:
     pass
 
 CODEX_HOME = os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
-DEFAULT_DIR = os.environ.get("CODEX_LESSONS_DIR", r"D:\codex-global\lessons")
+DEFAULT_DIR = os.environ.get("CODEX_LESSONS_DIR", os.path.join(CODEX_HOME, "lessons"))
 REQUIRED = ("project", "op", "series", "symptom", "cause", "avoidance")
 SENSITIVE_KEY_FRAGMENTS = (
     "password", "passwd", "secret", "token", "api_key", "apikey", "authorization",
@@ -301,10 +301,10 @@ def catalog_lines(by_op, total):
         L.append("")
     L.append("## 使用命令")
     L.append("")
-    L.append("- 看本类摘要：`python C:\\Users\\BY\\.codex\\skills\\bug-lessons\\scripts\\rebuild_graph.py --show-op \"<类别>\"`")
-    L.append("- 看系列详情：`python C:\\Users\\BY\\.codex\\skills\\bug-lessons\\scripts\\rebuild_graph.py --show-series \"<系列>\"`")
-    L.append("- 按关键词搜：`python C:\\Users\\BY\\.codex\\skills\\bug-lessons\\scripts\\rebuild_graph.py --search \"<关键词>\"`")
-    L.append("- 登记新教训：`python C:\\Users\\BY\\.codex\\skills\\bug-lessons\\scripts\\rebuild_graph.py --append \"<单行 JSON>\" --agent \"<Agent>\" --model \"<模型>\"`")
+    L.append("- 看本类摘要：`python .\\scripts\\rebuild_graph.py --show-op \"<类别>\"`")
+    L.append("- 看系列详情：`python .\\scripts\\rebuild_graph.py --show-series \"<系列>\"`")
+    L.append("- 按关键词搜：`python .\\scripts\\rebuild_graph.py --search \"<关键词>\"`")
+    L.append("- 登记新教训：`python .\\scripts\\rebuild_graph.py --append \"<单行 JSON>\" --agent \"<Agent>\" --model \"<模型>\"`")
     L.append("")
     return L
 
@@ -333,7 +333,7 @@ def print_op_catalog(by_op, op):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lessons-dir", default=DEFAULT_DIR,
-                    help="数据与图谱所在目录（默认 $CODEX_LESSONS_DIR 或 D:\\codex-global\\lessons）")
+                    help="数据与图谱所在目录（默认 $CODEX_LESSONS_DIR 或 $CODEX_HOME/lessons）")
     ap.add_argument("--show-op", help="按操作类别复查，不写文件")
     ap.add_argument("--show-series", help="按根因系列复查，不写文件")
     ap.add_argument("--search", help="按现象/根因/避免方法等关键词复查，不写文件")
