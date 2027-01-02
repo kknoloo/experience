@@ -19,7 +19,7 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-# 1) 本类素材在哪、有多少（应看到 55 个文件、约 101 KB）
+# 1) 本类素材在哪、有多少（清点结果只作记录，不按固定总数判断缺件）
 $T = Join-Path 'toolkit' '04-设计素材'
 Get-ChildItem $T -Recurse -File | Measure-Object Length -Sum
 
@@ -40,8 +40,8 @@ if ($userProject -and (Test-Path -LiteralPath $userProject)) {
 
 确认三件事再继续：
 
-1. `$T` 存在且文件数对得上；对不上就先报告「素材不全」，不要往下走。
-2. 用户要做的端（网页 / 安卓 / iOS / 桌面）——这决定用 SVG 还是用 `fonts/` 里的图标字体。
+1. `$T` 存在，`icons/`、`fonts/`、`samples/`、`设计规范.md` 和 `清单.md` 等实际入口可读；不按固定文件总数判断缺件，清点时发现某个入口缺失再报告缺项。
+2. 用户要做的端（网页 / 安卓 / iOS / 桌面）——这决定用 SVG 还是用 `fonts/` 里的图标字体；`fonts/思源黑体/NotoSansSC-VF.ttf` 约 16.9 MB，按需取用，分发时随附同目录 `OFL.txt`（OFL 1.1）。
 3. 用户是「新建界面」还是「改已有界面」——新建照 `设计规范.md` 全量套，改已有的只做差异，不长篇重写。
 
 # 步骤
