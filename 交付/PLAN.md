@@ -17,7 +17,7 @@
 
 ### 复建 Agent 技能包
 
-从仓库根目录取 `toolkit/01-AI员工/skills/自有/experience/` 下的 `SKILL.md` 与 `LICENSE`，以 `experience/` 为顶层目录生成 `experience-skill.zip`。保留 UTF-8，解压后核对文件名、内容和许可。试用见 [README](../README.md)。不要分发整个工作区。
+试用时可直接从仓库取 [experience 主说明](../toolkit/01-AI员工/skills/自有/experience/SKILL.md) 与随附的 [LICENSE](../toolkit/01-AI员工/skills/自有/experience/LICENSE)，按 [README](../README.md) 的上手方式读取，不必先生成独立包。作者按需另行制作独立包时，再从仓库根目录取 `toolkit/01-AI员工/skills/自有/experience/` 下的 `SKILL.md` 与 `LICENSE`，以 `experience/` 为顶层目录生成 `experience-skill.zip`。保留 UTF-8，解压后核对文件名、内容和许可；不要分发整个工作区。
 
 ### 旧版综合包记录（暂停）
 
