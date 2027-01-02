@@ -31,10 +31,14 @@ Get-ChildItem "$T\icons" -Directory | ForEach-Object {
 # 3) 3 个样板是否齐全（应各看到 1 个 .html 或 1 个 preview.html）
 Get-ChildItem "$T\samples" -Recurse -File -Filter *.html | Select-Object FullName
 
-# 4) 用户的项目在哪（先问清楚，用使用者给出的路径，别猜）
-$userProject = '<用户项目路径>'
-if ($userProject -and (Test-Path -LiteralPath $userProject)) {
+# 4) 用户的项目在哪（先问清楚；把使用者给出的真实目录路径赋给变量，空缺时先停下，不猜）
+$userProject = $null
+if (-not $userProject) {
+  Write-Output '请先由使用者提供项目目录路径并赋给 $userProject，再继续。'
+} elseif (Test-Path -LiteralPath $userProject -PathType Container) {
   Get-ChildItem -LiteralPath $userProject -Directory | Select-Object Name
+} else {
+  Write-Output '该路径不是可读目录，请向使用者确认。'
 }
 ```
 
