@@ -10,8 +10,9 @@
 
 **「经验」当前的主要入口是 [experience 这个 Agent Skill](toolkit/01-AI员工/skills/自有/experience/SKILL.md)。** 直接在常用的 Agent 里给出目标或初稿，让它利用已有的材料、工具和经验做出成果，再检查效果。
 
-- **拿到独立技能包**　解压 `experience-skill.zip`，把 `experience/SKILL.md` 交给能读取本地文件的 Agent。若工具支持技能导入，也可以按它的方式加载整个 `experience` 目录，保留 `LICENSE`。
-- **已有完整仓库**　让 Agent 读 [AI 入口](AI入口.md)，使用仓库里的 `toolkit/01-AI员工/skills/自有/experience/SKILL.md`。无需安装全套工具。
+- **已有完整仓库**　直接让 Agent 读 [experience 主说明](toolkit/01-AI员工/skills/自有/experience/SKILL.md)和随附的 [技能许可](toolkit/01-AI员工/skills/自有/experience/LICENSE)，无需安装全套工具。若工具支持技能导入，也可以按它的方式加载整个 `experience` 目录，保留许可。想先看整体结构，可让 Agent 读 [AI 入口](AI入口.md)。
+- **只下载了仓库 ZIP**　从仓库页面下载 ZIP 并解压后，只取 `toolkit/01-AI员工/skills/自有/experience/SKILL.md` 和同目录的 `LICENSE`，原样放进 `experience/` 目录，再把 `experience/SKILL.md` 交给能读取本地文件的 Agent，并保留其中的 `LICENSE`。不必安装整个仓库。
+- **已另行拿到独立技能包**　才需要解压其中的 `experience/SKILL.md` 和 `experience/LICENSE`；仓库本身不再要求先找一个独立包。
 
 第一次可以把技能文件放进对话，再发一句话。
 
@@ -19,7 +20,7 @@
 
 看看 Agent 能否给出周五、周六各一人的结果，保留同一个人跨场次的出席记录。换成自己的任务时，只给授权使用的材料。请先确认工具实际读到了技能，再判断使用效果。
 
-[拿一件今天要交的事试试](交付/第一次用经验.md)，可复制一段委托，查看改稿示例和试用范围。
+[拿一件今天要交的事试试](交付/第一次用经验.md)，可复制一段委托，查看改稿示例和试用范围。想先看它怎样定位、怎么取舍，可读[产品定位与架构](交付/产品定位与架构.md)。
 
 [手册](手册.md) · [首版目标](交付/GOAL.md#preview) · [迭代计划](交付/PLAN.md#preview) · [已有七步实践单](交付/七步实践单.html)
 
