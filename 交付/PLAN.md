@@ -10,14 +10,14 @@
 
 | 时机 | 做什么 | 放行依据 |
 |---|---|---|
-| 当前候选版 | 单独打包技能，交给有权限读取材料的 Agent | 解压只有 `experience/SKILL.md`、`experience/LICENSE`。仅加载这个技能就能接任务，执行并核验成果 |
+| 当前候选版 | 从仓库取主说明与许可交给有权限读取材料的 Agent；独立技能包仅作选配 | 直接读取 `experience/SKILL.md` 与随附 `LICENSE` 即可接任务，执行并核验成果；另取选配独立包时，解压只有 `experience/SKILL.md`、`experience/LICENSE` |
 | 首次对外试用 | 负责人确认渠道和发布授权后，选一类可重复任务小范围试用 | 分开验证显式读取和工具自动发现。只收集自愿提供的脱敏反馈，记录哪条经验改变了结果、哪里帮错了 |
 | 收到反馈 | 优先修阻断使用、丢记录和误导性建议。保留匿名反例，先复现再复测，每批独立出包 | 明确版本、改动和退回办法。若误带私有内容、存档损坏或关键路径不可用，暂停分发，恢复上一个已验证版本。首次无旧版则撤下入口，保留本地进度 |
 | 有复用证据后 | 再决定补充哪条经验、接入哪个工具、是否建设独立平台 | 对照下方真实试点，按成品质量、返工和使用成本取舍 |
 
-### 复建 Agent 技能包
+### 选配的 Agent 独立技能包
 
-试用时可直接从仓库取 [experience 主说明](../toolkit/01-AI员工/skills/自有/experience/SKILL.md) 与随附的 [LICENSE](../toolkit/01-AI员工/skills/自有/experience/LICENSE)，按 [README](../README.md) 的上手方式读取，不必先生成独立包。作者按需另行制作独立包时，再从仓库根目录取 `toolkit/01-AI员工/skills/自有/experience/` 下的 `SKILL.md` 与 `LICENSE`，以 `experience/` 为顶层目录生成 `experience-skill.zip`。保留 UTF-8，解压后核对文件名、内容和许可；不要分发整个工作区。
+试用时可直接从仓库取 [experience 主说明](../toolkit/01-AI员工/skills/自有/experience/SKILL.md) 与随附的 [LICENSE](../toolkit/01-AI员工/skills/自有/experience/LICENSE)，按 [README](../README.md) 的上手方式读取，不必先生成独立包。作者按需另行制作选配的独立包时，再从仓库根目录取 `toolkit/01-AI员工/skills/自有/experience/` 下的 `SKILL.md` 与 `LICENSE`，以 `experience/` 为顶层目录生成 `experience-skill.zip`。保留 UTF-8，解压后核对文件名、内容和许可；不要分发整个工作区。
 
 ### 旧版综合包记录（暂停）
 
@@ -29,7 +29,7 @@ $target = New-Item -ItemType Directory -Path (Join-Path (Resolve-Path '..').Path
 Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $target.FullName 'Experience-preview.zip')
 ```
 
-核对同目录的校验文件。解压后的 `index.html`、`README.md`、`LICENSE`、`experience/SKILL.md`、`experience/LICENSE` 应分别对应实践单、[试用说明](试用说明.md)、项目许可、[独立技能](../toolkit/01-AI员工/skills/自有/experience/SKILL.md)和技能许可。若选静态托管，仅使用 `site` 内的页面和许可。生成文件不会对外发布。
+核对同目录的校验文件。脚本在输出目录生成 `Experience-preview.zip` 和 `site/`：ZIP 根目录是 `index.html`、`README.md`、`LICENSE`，下含 `experience/SKILL.md`、`experience/LICENSE`，分别对应实践单、[试用说明](试用说明.md)、项目许可、[独立技能](../toolkit/01-AI员工/skills/自有/experience/SKILL.md)和技能许可；手工两件包 ZIP 根只有 `experience/SKILL.md`、`experience/LICENSE`，不含首页和整库说明。若选静态托管，仅使用 `site` 内的页面和许可。生成文件不会对外发布。
 
 ## 既有基础与真实试点
 
