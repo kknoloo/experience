@@ -52,10 +52,10 @@ check-agents-layering/
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File `
-  "D:\Develope\company-dev-standard\toolkit\01-AI员工\check-agents-layering\check-agents-layering.ps1" `
-  -Broad "D:\Develope\company-dev-standard\主文档.md" `
-  -Narrow "D:\Develope\春考生\AGENTS.md" `
-  -Personal "C:\Users\BY\.dsh\AGENTS.md" `
+  "<标准仓库>\toolkit\01-AI员工\check-agents-layering\check-agents-layering.ps1" `
+  -Broad "<标准仓库>\主文档.md" `
+  -Narrow "<项目目录>\AGENTS.md" `
+  -Personal "<本机配置>\AGENTS.md" `
   -FailOn error
 ```
 
@@ -65,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File `
 |---|---|---|
 | `-Broad <path>` | 是 | 公司真源。可以是单个文件，也可以是目录；目录会递归读取 `.md`、`.mdc`、`.markdown`、`.txt`。 |
 | `-Narrow <path>` | 是 | 项目规则。通常是项目根 `AGENTS.md`；也可以是只放项目规则的目录。 |
-| `-Personal <path>` | 否 | 本机全局配置，例如 `C:\Users\BY\.dsh\AGENTS.md`。不传则跳过 C；支持文件或目录。 |
+| `-Personal <path>` | 否 | 本机全局配置，例如 `C:\Users\<name>\.agents\AGENTS.md`。不传则跳过 C；支持文件或目录。 |
 | `-FailOn warn\|error` | 否 | 默认 `error`。`error`：有错误才失败；`warn`：有警告也失败。 |
 
 > 实跑时 `-Broad` 建议直接指向 `主文档.md`。如果把整个公司仓库根目录当宽侧，工具会把本目录的 README、fixtures、报告也当作标准文件扫描，可能产生与检查器自身有关的噪声。需要扫目录时，指向只放标准正文的目录。
@@ -98,7 +98,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File `
 - 具体的 `D:\Develope\<项目>` 路径（不含 `<项目名>` 这类占位符）；
 - `app/`、`server/`、`admin/` 目录写法；
 - 具体端口（`localhost:8080`、`端口 8080`、`8080 端口` 等）；
-- 具体账号写法（`账号：demo_user`、`user: by` 等）；
+- 具体账号写法（`账号：demo_user`、`user: demo_user` 等）；
 - 接口路径（`/api/...`、`/v1/...`、`/auth/...` 等）。
 
 例外：在 `本机`、`本地`、`环境`、`工作区` 这类标题之下（含其子标题），盘符、目录结构、工具路径和项目名按本机环境事实放行，输出 `C-MACHINE-ALLOW` 提示；但 `app/`、`server/`、`admin/`、具体端口、账号、接口路径仍然报错。标题层级结束后恢复普通规则。
@@ -158,7 +158,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:COMPANY_STANDARD\toolk
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File `
-  "D:\Develope\company-dev-standard\toolkit\01-AI员工\check-agents-layering\selftest.ps1"
+  "<标准仓库>\toolkit\01-AI员工\check-agents-layering\selftest.ps1"
 ```
 
 `selftest.ps1` 会启动子进程运行主脚本，保留原有 6 个用例外，新增 8 个允许/报错用例，断言：

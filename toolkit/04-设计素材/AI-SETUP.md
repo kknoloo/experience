@@ -12,7 +12,7 @@
 
 # 先确认这些事实
 
-先跑这几条，拿到真实状态再动手。**不要凭记忆假设路径存在。**
+先跑这几条，拿到真实状态再动手。**不要凭记忆假设路径存在。** 以下命令在已解压的仓库根目录启动的 PowerShell 中运行；用户项目路径由使用者提供，不默认扫描其他本机目录。
 
 ```powershell
 # 0) 让中文正常输出，不然下面的路径会乱码
@@ -20,7 +20,7 @@
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 # 1) 本类素材在哪、有多少（应看到 55 个文件、约 101 KB）
-$T = 'D:\Develope\company-dev-standard\toolkit\04-设计素材'
+$T = Join-Path 'toolkit' '04-设计素材'
 Get-ChildItem $T -Recurse -File | Measure-Object Length -Sum
 
 # 2) 图标分了几组、每组几个（应为 导航 4 / 业务 14 / 业务-线描 6 / 业务-立体 7 / 插画 2）
@@ -31,8 +31,11 @@ Get-ChildItem "$T\icons" -Directory | ForEach-Object {
 # 3) 3 个样板是否齐全（应各看到 1 个 .html 或 1 个 preview.html）
 Get-ChildItem "$T\samples" -Recurse -File -Filter *.html | Select-Object FullName
 
-# 4) 用户的项目在哪（先问清楚，别猜）
-Get-ChildItem 'D:\Develope' -Directory | Select-Object Name
+# 4) 用户的项目在哪（先问清楚，用使用者给出的路径，别猜）
+$userProject = '<用户项目路径>'
+if ($userProject -and (Test-Path -LiteralPath $userProject)) {
+  Get-ChildItem -LiteralPath $userProject -Directory | Select-Object Name
+}
 ```
 
 确认三件事再继续：

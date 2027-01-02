@@ -459,7 +459,7 @@ function Get-ProjectNames {
         }
     }
 
-    # 从窄侧第一个 H1 推断项目名，例如“# 春考生项目约定” -> “春考生”。
+    # 从窄侧第一个 H1 推断项目名，例如“# 示例项目约定” -> “示例项目”。
     if ($NarrowFiles.Count -gt 0) {
         $firstLines = @(Read-Utf8Lines -Path $NarrowFiles[0].FullName)
         $headLimit = [Math]::Min($firstLines.Count, 30)

@@ -12,7 +12,7 @@
 
 # 先确认这些事实
 
-先跑这几条，拿到真实状态再动手。**不要假设路径存在、也不要假设仓库是空的。**
+先跑这几条，拿到真实状态再动手。**不要假设路径存在、也不要假设仓库是空的。** 以下命令在已解压的仓库根目录启动的 PowerShell 中运行；`$dst` 指向由使用者指定的目标仓库路径，不默认扫描其他本机目录。
 
 ```powershell
 # 0) 中文正常输出
@@ -20,7 +20,7 @@
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 # 1) 骨架与常用配置在哪、有几份（starter 应为 6 个文件，常用配置 5 个）
-$S = 'D:\Develope\company-dev-standard\toolkit\03-代码脚手架'
+$S = Join-Path 'toolkit' '03-代码脚手架'
 Get-ChildItem "$S\starter" -Recurse -File -Force | Select-Object FullName
 Get-ChildItem "$S\常用配置" -File -Force | Select-Object Name
 
@@ -49,13 +49,13 @@ Get-ChildItem $dst -File | Select-Object Name
 1. **报告现状**。把「目标仓库已有什么 / 缺什么」列成一张表给用户，等他确认再动。
 2. **复制骨架**（`.gitignore` 要单独复制，`*` 通配不到隐藏文件）：
    ```powershell
-   $src = 'D:\Develope\company-dev-standard\toolkit\03-代码脚手架\starter'
+   $src = Join-Path 'toolkit\03-代码脚手架' 'starter'
    Copy-Item "$src\*" $dst -Recurse -Force
    Copy-Item "$src\.gitignore" $dst -Force
    ```
 3. **复制常用配置**：
    ```powershell
-   $cfg = 'D:\Develope\company-dev-standard\toolkit\03-代码脚手架\常用配置'
+   $cfg = Join-Path 'toolkit\03-代码脚手架' '常用配置'
    Copy-Item "$cfg\.editorconfig","$cfg\prettier.config.mjs","$cfg\.gitattributes","$cfg\.env.example" $dst -Force
    ```
 4. **替换 3 个变量**（用真实值，不要留占位符）：

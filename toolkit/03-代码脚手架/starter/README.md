@@ -8,8 +8,8 @@
 
 1. **复制**：把 `starter/` 里的**全部内容**（含 `.github/`、`docs/`、以 `.` 开头的文件）复制到新仓库根目录。
    ```powershell
-   # 在 PowerShell 里执行；把 <新仓库路径> 换成你的真实路径
-   $src = 'D:\Develope\company-dev-standard\toolkit\03-代码脚手架\starter'
+   # 在已解压的仓库根目录启动的 PowerShell 里执行；把 <新仓库路径> 换成你的真实路径
+   $src = Join-Path 'toolkit\03-代码脚手架' 'starter'
    $dst = '<新仓库路径>'
    Copy-Item "$src\*" $dst -Recurse -Force
    # 隐藏文件（.gitignore）要用下面这条单独补，* 通配不到它
